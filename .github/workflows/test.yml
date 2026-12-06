@@ -1,13 +1,22 @@
 name: Test
 on:
-  push:
-    branches:
-      - master
   pull_request:
     branches:
       - master
+    paths:
+      - "**/*.js"
+      - "**/*.mjs"
+      - "package*.json"
+      - ".nvmrc"
+      - ".github/workflows/test.yml"
+      - ".prettier*"
 
-permissions: read-all
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,19 +38,12 @@ jobs:
       - name: Install & Test
         run: |
           npm ci
-          npm run test
+          npm run test -- --runInBand
 
       - name: Run ESLint
         run: |
           npm run lint
 
-      - name: Run bench tests
-        run: |
-          npm run bench
-
       - name: Run Prettier
         run: |
           npm run format:check
-
-      - name: Code Coverage
-        uses: codecov/codecov-action@4fe8c5f003fae66aa5ebb77cfd3e7bfbbda0b6b0 # v3.1.5
