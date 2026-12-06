@@ -5,6 +5,7 @@ node_modules
 .idea/
 coverage
 benchmarks
+test-results/
 vercel_token
 
 # IDE
