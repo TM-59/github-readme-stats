@@ -85,6 +85,11 @@ Please visit [this link](https://give.do/fundraisers/stand-beside-the-victims-of
 
 # Features <!-- omit in toc -->
 
+The TM-59 fork uses **Node 26** for development and CI, with **Node 24 or newer**
+required. Run `nvm install && nvm use`, `npm ci`, then `make test`. Run `make check`
+to include lint and the local benchmark. Results are saved under the ignored
+`test-results/` directory. See [runtime validation](docs/node-runtime.md).
+
 - [GitHub Stats Card](#github-stats-card)
     - [Hiding individual stats](#hiding-individual-stats)
     - [Showing additional individual stats](#showing-additional-individual-stats)
