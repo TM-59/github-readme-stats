@@ -18,7 +18,7 @@ code and snapshots intact unless the task specifically needs a product change.
   with path filters and cancellation of superseded runs. Upstream-only automation
   does not authorize running deployments or external services for this fork.
 - `vercel.json` disables automatic Git deployments. Runtime maintenance requires
-  local/CI validation and must not deploy the fork automatically.
+  local and CI validation and must not deploy the fork automatically.
 
 ## Numeric compatibility
 
