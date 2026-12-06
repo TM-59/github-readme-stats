@@ -5,7 +5,7 @@ code and snapshots intact unless the task specifically needs a product change.
 
 ## Runtime
 
-- Development: Node 26.14.0 (`.nvmrc`); CI: Node 26.x.
+- Development: Node 26.14.0 (`.nvmrc`); CI: Node 26.x with `check-latest: true`.
 - Minimum supported Node: 24 (`package.json` and lockfile). This is a lower bound,
   with no upper version limit.
 - Use `npm ci` and `make test` for the existing unit suite. `make check` adds

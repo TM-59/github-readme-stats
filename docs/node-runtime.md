@@ -5,6 +5,9 @@ in the [official distribution index](https://nodejs.org/dist/index.json) at the 
 of this check. The [official release schedule](https://github.com/nodejs/Release#release-schedule)
 lists 26 as Active LTS and 24 as Maintenance LTS. `engines >=24.0.0` is a minimum,
 not a pin or upper limit. All six inherited workflow matrices use 26.x.
+Each setup step sets `check-latest: true`: without it, the first PR's hosted
+runner selected cached 26.13.1 despite 26.14.0 being available. See the
+[setup-node input documentation](https://github.com/actions/setup-node#usage).
 
 `make test` runs the existing Jest suite. `make check` also runs ESLint and the
 existing four benchmarks. Each run saves native Jest JSON and
