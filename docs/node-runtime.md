@@ -30,3 +30,8 @@ The two computed-rank cards differed only in animation `stroke-dashoffset`,
 `163.4361682651226` versus `163.43616826512266`; their displayed text matched.
 The product formula, rank thresholds, existing snapshots and application code were
 unchanged. Live API calls, hosted deployment and production behavior were not tested.
+
+The existing Vercel integration started a preview automatically when the PR was
+opened. `vercel.json` now sets `git.deploymentEnabled` to `false`, following the
+[official Git configuration](https://vercel.com/docs/project-configuration/git-configuration#turning-off-all-automatic-deployments),
+to prevent further automatic deployments during runtime maintenance.
